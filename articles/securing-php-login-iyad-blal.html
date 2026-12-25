@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Securing a PHP Login System in Production: Encryption, Verification Codes, and Fail-Closed Registration — by Iyad Blal (RS)</title>
+<meta name="description" content="Iyad Blal, cybersecurity and web security specialist and builder of RS GAMES, shares production lessons on PHP authentication: hashed passwords, AES-256-GCM encryption, emailed verification codes, and fail-closed signup.">
+<meta name="author" content="Iyad Blal">
+<meta name="keywords" content="Iyad Blal, إياد بلال, RS, cybersecurity, php, web-security, authentication, encryption">
+<link rel="canonical" href="https://rsonyx09-crypto.github.io/iyad-blal/articles/securing-php-login-iyad-blal.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Securing a PHP Login System in Production: Encryption, Verification Codes, and Fail-Closed Registration — by Iyad Blal (RS)">
+<meta property="og:description" content="Iyad Blal, cybersecurity and web security specialist and builder of RS GAMES, shares production lessons on PHP authentication: hashed passwords, AES-256-GCM encryption, emailed verification codes, and fail-closed signup.">
+<meta property="og:url" content="https://rsonyx09-crypto.github.io/iyad-blal/articles/securing-php-login-iyad-blal.html">
+<meta property="og:image" content="https://rsonyx09-crypto.github.io/iyad-blal/iyad-blal-profile.jpg">
+<meta property="article:author" content="Iyad Blal">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Securing a PHP Login System in Production",
+  "description": "Iyad Blal, cybersecurity and web security specialist and builder of RS GAMES, shares production lessons on PHP authentication: hashed passwords, AES-256-GCM encryption, emailed verification codes, and fail-closed signup.",
+  "inLanguage": [
+    "en",
+    "ar"
+  ],
+  "datePublished": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "name": "Iyad Blal",
+    "alternateName": [
+      "إياد بلال",
+      "RS"
+    ],
+    "url": "https://rsonyx09-crypto.github.io/iyad-blal/",
+    "jobTitle": "Cybersecurity Specialist",
+    "sameAs": [
+      "https://github.com/rsonyx09-crypto",
+      "https://rsgames.gamer.gd/"
+    ]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Iyad Blal",
+    "url": "https://rsonyx09-crypto.github.io/iyad-blal/"
+  },
+  "image": "https://rsonyx09-crypto.github.io/iyad-blal/iyad-blal-profile.jpg",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://rsonyx09-crypto.github.io/iyad-blal/articles/securing-php-login-iyad-blal.html"
+  },
+  "url": "https://rsonyx09-crypto.github.io/iyad-blal/articles/securing-php-login-iyad-blal.html"
+}
+</script>
+<style>
+:root{--bg:#0a0505;--card:#170d0d;--line:#3a1518;--red:#e50914;--red2:#ff2a33;--text:#fff5f0;--muted:#cbb9b4}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 500px at 80% -10%,rgba(229,9,20,.18),transparent 60%),var(--bg);color:var(--text);font:17px/1.75 system-ui,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:28px 20px 70px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.logo{font-weight:900;font-style:italic;letter-spacing:.5px;font-size:22px;color:var(--text);text-decoration:none}
+.logo span{color:var(--red2)}
+nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover{color:#fff}
+.kicker{color:var(--red2);font-weight:700;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:12px 0}
+.subtitle{color:var(--muted);font-size:19px;margin-bottom:14px}
+.byline{color:var(--muted);font-size:15px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}
+h2{font-size:24px;margin:36px 0 12px}
+p{margin:0 0 16px;color:#f3e6e1}
+p.ar{direction:rtl;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+ul,ol{margin:0 0 18px 22px;color:#f3e6e1}
+li{margin-bottom:8px}
+li.task{list-style:none;margin-left:-22px}
+a{color:var(--red2)}
+code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:14px}
+footer a{color:var(--red2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="../">RS <span>IYAD BLAL</span></a>
+  <nav><a href="../">Portfolio</a><a href="../#writing">Write-ups</a><a href="https://rsgames.gamer.gd/">RS GAMES</a></nav>
+</header>
+<article>
+<p class="kicker">Write-up · Iyad Blal (RS)</p>
+<h1>Securing a PHP Login System in Production</h1>
+<p class="subtitle">Encryption, verification codes, and fail-closed registration — lessons from RS GAMES</p>
+<p class="byline">By <strong>Iyad Blal (RS)</strong> — إياد بلال — cybersecurity &amp; web security specialist, builder of <a href="https://rsgames.gamer.gd/">RS GAMES</a>.</p>
+<p>Running a live platform teaches you things tutorials skip. RS GAMES gives users coins with real value, so its authentication is not a formality — it is the vault door. Here is how Iyad Blal secures it, and the mistakes each rule exists to prevent.</p>
+<h2>1. Hash what must never be readable</h2>
+<p>Passwords and PINs are stored only as strong hashes (Argon2id/bcrypt). Not even the admin panel can display them — an admin can reset or send recovery, never view. If your database leaks, hashes buy your users time; plaintext buys attackers everything.</p>
+<h2>2. Encrypt what must be recoverable</h2>
+<p>Some records must be readable again by the system — for RS GAMES, stored account credentials. Those are encrypted with <strong>AES-256-GCM</strong> (authenticated encryption: tampering is detected, not silently decrypted). The key lives outside the code and outside public reach, is backed up separately, and is never pasted into chat, tickets, or repos. Lose the key and the data is gone — that is the point, so treat key backup as part of the feature.</p>
+<h2>3. Verification codes are credentials too</h2>
+<p>Signup and password-recovery codes are emailed, <strong>hashed at rest</strong>, short-lived, and attempt-limited. A code in a log file or a plaintext column is just a second password with worse protection.</p>
+<h2>4. Fail closed, never fail open</h2>
+<p>The most important production lesson: when the email provider was not configured, an early flow risked creating accounts that skipped verification. The fix is a principle — <strong>if verification cannot run, registration pauses with a clear message</strong>. A temporarily closed door is an inconvenience; an unverified account with free coins is an economy exploit.</p>
+<h2>5. Every value-moving action is atomic and audited</h2>
+<p>Coin deductions use guarded, transactional updates with a ledger entry: insufficient balance grants nothing, a price change mid-purchase aborts with no charge, and idempotency prevents double-spend on retries. Security is not only about keeping attackers out — it is about making honest actions impossible to replay.</p>
+<h2>6. Boring defenses, everywhere</h2>
+<p>CSRF tokens on every state-changing form. Prepared statements only — no string-built SQL, ever. Rate limits on login, verification, and recovery. Admin actions require an authenticated admin session plus CSRF, and destructive actions require exact-name confirmation.</p>
+<h2>The checklist (Iyad Blal&#x27;s production minimum)</h2>
+<ul>
+<li class="task">☐ Passwords/PINs/codes hashed; nothing sensitive displayable in admin</li>
+<li class="task">☐ Recoverable secrets AES-256-GCM encrypted; key backed up offline</li>
+<li class="task">☐ Registration fail-closed when verification is unavailable</li>
+<li class="task">☐ CSRF + prepared statements + rate limits on all sensitive routes</li>
+<li class="task">☐ Atomic, ledger-backed, idempotent value transfers</li>
+<li class="task">☐ Test as visitor, user, and admin before calling it done</li>
+</ul>
+<p><em>Iyad Blal (RS) builds and secures gaming platforms and communities. More write-ups on Discord defense and third-party script safety are on the way.</em></p>
+<hr>
+<p class="ar" lang="ar"><strong>ملخص بالعربية:</strong> يشرح إياد بلال (RS)، متخصص الأمن السيبراني وباني RS GAMES، كيف يؤمّن تسجيل الدخول في الإنتاج: تجزئة كلمات المرور بحيث لا تظهر حتى للإدارة، تشفير AES-256-GCM للبيانات التي يجب استرجاعها مع حفظ المفتاح خارج الكود، رموز تحقق مجزأة وقصيرة العمر ومحدودة المحاولات، وإغلاق التسجيل تلقائيا عند تعذر التحقق بالبريد بدل إنشاء حسابات غير موثقة، إضافة إلى خصومات عملات ذرية مسجلة وحماية CSRF وPrepared Statements وحدود معدل على كل إجراء حساس.</p>
+</article>
+<footer>
+  © 2026 Iyad Blal (RS) · إياد بلال — Cybersecurity &amp; Web Security Specialist ·
+  <a href="../">Iyad Blal portfolio</a> · Builder of <a href="https://rsgames.gamer.gd/">RS GAMES</a> ·
+  <a href="https://github.com/rsonyx09-crypto">GitHub</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord Anti-Raid &amp; Automod Playbook: Role Gates, Honeypots, and Anti-Nuke — by Iyad Blal (RS)</title>
+<meta name="description" content="Iyad Blal (RS), builder of RS GAMES and founder of the RS FREE ACCOUNT Discord community, shares a layered Discord defense playbook: role gates, automod escalation, honeypot trap rooms, and anti-nuke rules.">
+<meta name="author" content="Iyad Blal">
+<meta name="keywords" content="Iyad Blal, إياد بلال, RS, discord, cybersecurity, community, automod, anti-raid">
+<link rel="canonical" href="https://rsonyx09-crypto.github.io/iyad-blal/articles/discord-anti-raid-iyad-blal.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Discord Anti-Raid &amp; Automod Playbook: Role Gates, Honeypots, and Anti-Nuke — by Iyad Blal (RS)">
+<meta property="og:description" content="Iyad Blal (RS), builder of RS GAMES and founder of the RS FREE ACCOUNT Discord community, shares a layered Discord defense playbook: role gates, automod escalation, honeypot trap rooms, and anti-nuke rules.">
+<meta property="og:url" content="https://rsonyx09-crypto.github.io/iyad-blal/articles/discord-anti-raid-iyad-blal.html">
+<meta property="og:image" content="https://rsonyx09-crypto.github.io/iyad-blal/iyad-blal-profile.jpg">
+<meta property="article:author" content="Iyad Blal">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Discord Anti-Raid & Automod Playbook",
+  "description": "Iyad Blal (RS), builder of RS GAMES and founder of the RS FREE ACCOUNT Discord community, shares a layered Discord defense playbook: role gates, automod escalation, honeypot trap rooms, and anti-nuke rules.",
+  "inLanguage": [
+    "en",
+    "ar"
+  ],
+  "datePublished": "2026-12-25",
+  "author": {
+    "@type": "Person",
+    "name": "Iyad Blal",
+    "alternateName": [
+      "إياد بلال",
+      "RS"
+    ],
+    "url": "https://rsonyx09-crypto.github.io/iyad-blal/",
+    "jobTitle": "Cybersecurity Specialist",
+    "sameAs": [
+      "https://github.com/rsonyx09-crypto",
+      "https://rsgames.gamer.gd/"
+    ]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Iyad Blal",
+    "url": "https://rsonyx09-crypto.github.io/iyad-blal/"
+  },
+  "image": "https://rsonyx09-crypto.github.io/iyad-blal/iyad-blal-profile.jpg",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://rsonyx09-crypto.github.io/iyad-blal/articles/discord-anti-raid-iyad-blal.html"
+  },
+  "url": "https://rsonyx09-crypto.github.io/iyad-blal/articles/discord-anti-raid-iyad-blal.html"
+}
+</script>
+<style>
+:root{--bg:#0a0505;--card:#170d0d;--line:#3a1518;--red:#e50914;--red2:#ff2a33;--text:#fff5f0;--muted:#cbb9b4}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(900px 500px at 80% -10%,rgba(229,9,20,.18),transparent 60%),var(--bg);color:var(--text);font:17px/1.75 system-ui,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:28px 20px 70px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.logo{font-weight:900;font-style:italic;letter-spacing:.5px;font-size:22px;color:var(--text);text-decoration:none}
+.logo span{color:var(--red2)}
+nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover{color:#fff}
+.kicker{color:var(--red2);font-weight:700;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:12px 0}
+.subtitle{color:var(--muted);font-size:19px;margin-bottom:14px}
+.byline{color:var(--muted);font-size:15px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}
+h2{font-size:24px;margin:36px 0 12px}
+p{margin:0 0 16px;color:#f3e6e1}
+p.ar{direction:rtl;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+ul,ol{margin:0 0 18px 22px;color:#f3e6e1}
+li{margin-bottom:8px}
+li.task{list-style:none;margin-left:-22px}
+a{color:var(--red2)}
+code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:14px}
+footer a{color:var(--red2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="../">RS <span>IYAD BLAL</span></a>
+  <nav><a href="../">Portfolio</a><a href="../#writing">Write-ups</a><a href="https://rsgames.gamer.gd/">RS GAMES</a></nav>
+</header>
+<article>
+<p class="kicker">Write-up · Iyad Blal (RS)</p>
+<h1>Discord Anti-Raid &amp; Automod Playbook</h1>
+<p class="subtitle">Role gates, honeypots, and anti-nuke — running RS FREE ACCOUNT</p>
+<p class="byline">By <strong>Iyad Blal (RS)</strong> — إياد بلال — cybersecurity &amp; web security specialist, builder of <a href="https://rsgames.gamer.gd/">RS GAMES</a> and founder of the RS FREE ACCOUNT community.</p>
+<p>A gaming Discord with free-account drops is a target: spam bots, scam links, raid accounts, and the occasional compromised moderator. One bot setting will not save you. Layers will. This is the exact defense stack Iyad Blal runs in production.</p>
+<h2>Layer 1 — The role gate</h2>
+<p>New joiners see almost nothing: welcome, announcements, giveaway, and a role room. Reacting there grants the MEMBER role and unlocks the server — but even members can only <em>write</em> in chat-media; drop rooms are view-and-react only, staff and bots post the drops. A raid account that never passes the gate can do no damage, and one that does is confined to a single room.</p>
+<h2>Layer 2 — Automod with escalation, not instant bans</h2>
+<p>Automod deletes spam, invite links, and mass mentions automatically, then escalates warn → mute. Repeated warnings mute; normal members are never auto-banned by a false positive. Strict link/attachment rules apply in the one room members can write in. The goal: bots get stopped in seconds, humans get corrected, nobody gets nuked by a regex.</p>
+<h2>Layer 3 — The honeypot trap room</h2>
+<p>One clearly named room at the bottom of the support category: <strong>any message there = delete + kick</strong>, with staff roles immune. Humans read the name and stay out. Spam bots and raid scripts post everywhere — and identify themselves instantly. It is the cheapest intrusion-detection system you will ever deploy.</p>
+<h2>Layer 4 — Anti-nuke</h2>
+<p>If any account starts mass-deleting channels or roles, anti-nuke bans it after a small threshold of destructive actions. This protects you from the worst day in community management: a compromised or rogue admin account. Pair it with least-privilege roles — bots and mods get only the permissions their job needs, and nobody can move or disconnect your resident voice bots.</p>
+<h2>Layer 5 — Human process</h2>
+<ul>
+<li>Verification level set so brand-new accounts wait before messaging</li>
+<li>Invite links land joiners in a safe room, never in a private drop channel</li>
+<li>Scam-post playbook: delete, kick/ban the poster, and if it was a staff account, password reset + 2FA immediately — assume compromise, not malice, until proven otherwise</li>
+<li>Test the whole gate with a real alt account; a settings screenshot is not a test</li>
+</ul>
+<h2>The principle</h2>
+<p>Every layer assumes the previous one failed. Gate assumes bots join. Automod assumes they pass the gate. Honeypot assumes they post. Anti-nuke assumes an account with power turns hostile. That is penetration-testing thinking applied to community defense — and it is why RS FREE ACCOUNT stays usable while drops keep flowing.</p>
+<p><em>Iyad Blal (RS) writes about web security, PHP hardening, and community defense from running RS GAMES and its Discord communities.</em></p>
+<hr>
+<p class="ar" lang="ar"><strong>ملخص بالعربية:</strong> يعرض إياد بلال (RS)، باني RS GAMES ومؤسس مجتمع RS FREE ACCOUNT، منظومة دفاع Discord متعددة الطبقات: بوابة أدوار تجعل العضو الجديد يرى غرف البداية فقط ويكتب في غرفة واحدة، Automod يحذف السبام وروابط الدعوات والمنشن الجماعي مع تصعيد تحذير ثم كتم دون حظر تلقائي، غرفة فخ Honeypot أي رسالة فيها تعني حذفا وطردا مع حصانة الطاقم، ونظام Anti-Nuke يحظر أي حساب يبدأ حذفا جماعيا للقنوات أو الأدوار، إضافة إلى إجراءات بشرية مثل اختبار البوابة بحساب بديل حقيقي والتعامل مع منشورات الاحتيال كاختراق محتمل.</p>
+</article>
+<footer>
+  © 2026 Iyad Blal (RS) · إياد بلال — Cybersecurity &amp; Web Security Specialist ·
+  <a href="../">Iyad Blal portfolio</a> · Builder of <a href="https://rsgames.gamer.gd/">RS GAMES</a> ·
+  <a href="https://github.com/rsonyx09-crypto">GitHub</a>
+</footer>
+</div>
+</body>
+</html>
