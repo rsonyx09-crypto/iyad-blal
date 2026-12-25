@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rsonyx09-crypto.github.io/iyad-blal/sitemap.xml
